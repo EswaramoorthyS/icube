@@ -30,6 +30,7 @@ import './styles/base.css';
 import './styles/header.css';
 import './styles/hero.css';
 import './styles/market.css';
+import './styles/art.css';
 import './styles/trade.css';
 import './styles/shipments.css';
 import './styles/orders.css';
@@ -64,7 +65,7 @@ function copyStylesToWindow(win) {
 }
 
 export default function App() {
-  const [currency, setCurrency] = useState('USD');
+  const [currency, setCurrency] = useState('INR');
   const [side, setSide] = useState('buy');
   const [materialId, setMaterialId] = useState(MATERIALS[0].id);
   const [gradeId, setGradeId] = useState(MATERIALS[0].grades[0].id);

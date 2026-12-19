@@ -4,7 +4,10 @@
 
 @media (max-width: 1180px) {
   .material-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .category-rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .topbar-cta {
     display: none;
@@ -27,6 +30,21 @@
   .trade-grid,
   .ship-grid {
     grid-template-columns: 1fr;
+  }
+  .trade-spotlight {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+  .ts-flow {
+    grid-column: 1 / -1;
+  }
+  .ts-flow-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .product-row {
+    grid-template-columns: 96px minmax(0, 1fr) 78px 104px 82px 62px;
+  }
+  .product-row .pr-spec:nth-child(4) {
+    display: none;
   }
   .quote-card,
   .landed-card {
@@ -63,6 +81,16 @@
   }
   .material-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .category-rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .product-row {
+    grid-template-columns: 88px minmax(0, 1fr) 96px 78px;
+  }
+  .product-row .pr-spec,
+  .product-row .pr-cta {
+    display: none;
   }
   .order-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -129,6 +157,31 @@
     gap: 18px 14px;
   }
   .material-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .category-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .category-card {
+    min-height: 126px;
+  }
+  .product-row {
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .product-row .change {
+    display: none;
+  }
+  .trade-spotlight {
+    grid-template-columns: 1fr;
+  }
+  .ts-art {
+    min-height: 190px;
+  }
+  .ts-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ts-flow-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .terminal-grid {
@@ -260,6 +313,19 @@
 @media (max-width: 400px) {
   .material-grid {
     grid-template-columns: 1fr;
+  }
+  .category-rail {
+    grid-template-columns: 1fr;
+  }
+  .category-card {
+    min-height: 118px;
+  }
+  .product-row {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+  .product-row .pr-price {
+    grid-column: 2;
+    align-items: flex-start;
   }
   .route-visual {
     grid-template-columns: 1fr;

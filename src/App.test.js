@@ -19,3 +19,12 @@ test('switching to the sell side shows the net payout action', () => {
   fireEvent.click(screen.getByRole('tab', { name: /sell material/i }));
   expect(screen.getByRole('button', { name: /accept offer/i })).toBeInTheDocument();
 });
+
+test('defaults to INR and filters the catalogue by category', () => {
+  render(<App />);
+  expect(screen.getByLabelText(/display currency/i)).toHaveValue('INR');
+  expect(screen.getAllByRole('button', { name: /load in trade desk/i })).toHaveLength(16);
+
+  fireEvent.click(screen.getByRole('button', { name: /marine & shipyard/i }));
+  expect(screen.getAllByRole('button', { name: /load in trade desk/i })).toHaveLength(2);
+});

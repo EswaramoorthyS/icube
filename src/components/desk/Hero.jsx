@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import useCountUp from '../../hooks/useCountUp';
+import { MATERIALS } from '../../data/materials';
 import { formatPct } from '../../lib/trade';
 import { Icon, ModeIcon } from './Icons';
 import ParticleField from './ParticleField';
@@ -90,7 +91,7 @@ export default function Hero({ quote, money, side }) {
           </div>
 
           <div className="hero-stats" aria-label="Desk highlights">
-            <HeroStat value={10} label="Materials on the desk" />
+            <HeroStat value={MATERIALS.length} label="Materials on the desk" />
             <HeroStat value={36} suffix="+" label="Sourcing & port cities" />
             <HeroStat value={9} label="Countries served" />
             <HeroStat value={99.2} decimals={1} suffix="%" label="On-time dispatch" />

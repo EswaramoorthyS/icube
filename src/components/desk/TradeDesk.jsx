@@ -5,10 +5,12 @@ import {
   chargeRows,
   formatPct,
   formatQty,
+  getCity,
   getNextTier,
   signedMoney,
 } from '../../lib/trade';
 import { Icon, ModeIcon } from './Icons';
+import MaterialArt from './MaterialArt';
 
 const sliderSx = {
   color: '#f6b35a',
@@ -83,6 +85,69 @@ export default function TradeDesk({
             Every grade carries a verified quality score and price multiplier. Order size unlocks
             volume tiers, while the landed-cost engine folds freight, duty and taxes into one number.
           </p>
+        </div>
+
+        <div className="trade-spotlight" style={{ '--accent': material.accent }}>
+          <div className="ts-art" aria-hidden="true">
+            <MaterialArt id={material.id} accent={material.accent} />
+            <span className="ts-art-tag">{material.tag || material.category}</span>
+          </div>
+          <div className="ts-copy">
+            <span className="ts-kicker">
+              {material.category} · HS {material.hsCode} · per {unit}
+            </span>
+            <h3>{material.name}</h3>
+            <p>{material.summary}</p>
+            <div className="ts-facts">
+              <span>
+                <small>Stock on hand</small>
+                <b>{formatQty(material.stock, unit)}</b>
+              </span>
+              <span>
+                <small>Quality grades</small>
+                <b>{material.grades.length} verified</b>
+              </span>
+              <span>
+                <small>Factory origin</small>
+                <b>{getCity(material.originCityId).name}</b>
+              </span>
+              <span>
+                <small>Selected grade</small>
+                <b>{grade.label} · {grade.score}/100</b>
+              </span>
+            </div>
+          </div>
+          <div className="ts-flow">
+            <span className="ts-flow-label">Trade flow</span>
+            <ol className="ts-flow-steps">
+              <li className="is-done">
+                <b>01</b>
+                <span>Factory</span>
+                <small>{origin.name}</small>
+              </li>
+              <li className="is-done">
+                <b>02</b>
+                <span>Freight</span>
+                <small>{mode.label}</small>
+              </li>
+              <li className={quote.international ? 'is-done' : ''}>
+                <b>03</b>
+                <span>Customs</span>
+                <small>{quote.international ? `Duty ${formatPct(quote.dutyRate, 1)}` : 'Domestic'}</small>
+              </li>
+              <li>
+                <b>04</b>
+                <span>Delivered</span>
+                <small>{dest.name}</small>
+              </li>
+            </ol>
+            <span className="ts-flow-track" aria-hidden="true">
+              <span className="ts-flow-runner" />
+            </span>
+            <span className="ts-flow-note">
+              <ModeIcon mode={mode.icon} size={15} /> {origin.name} → {dest.name} · ~{quote.transitDays} days
+            </span>
+          </div>
         </div>
 
         <div className="trade-grid">

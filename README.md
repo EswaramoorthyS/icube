@@ -8,13 +8,13 @@ Built with Create React App (React 19) and MUI 7 (used for the theme provider, C
 
 | Area | Details |
 | --- | --- |
-| **Market board** | 10 materials (steel, copper, aluminium, cement, rubber, cotton, iron ore, teak, basmati) with indicative prices, change % and sparklines. Pick a card to load it into the desk. |
-| **Trade desk** | Buy or sell. Three quality grades per material (price multiplier + 0–100 score) and volume tiers per material. Quantity stepper, presets and slider with a live quote. |
+| **Market board** | 16 materials across metals, construction, fasteners, components, marine, missile & aerospace, agri and softs — each with bespoke animated SVG product artwork, indicative price, change % and sparkline. Category cards filter the catalogue, and you can switch between grid cards and a compact product list. Pick any product to load it into the desk. |
+| **Trade desk** | Product spotlight with artwork, specs and an animated trade-flow diagram (factory → freight → customs → delivered). Buy or sell with three quality grades per material (price multiplier + 0–100 score) and per-material volume tiers. Quantity stepper, presets and slider with a live quote. |
 | **Shipments & import** | Origin/destination by country and city, 36 cities across 9 countries. Distance from coordinates × mode route factor, transit time, chargeable weight, freight mode, Incoterm split and import checklist. |
 | **Order book** | Seeded and newly placed orders with quality, quantity, route, value and status. |
 | **Picture-in-picture** | Live compact board via the Document Picture-in-Picture API, with an in-page floating fallback when the API is unavailable. The board updates as the quote changes. |
 | **Mouse FX** | Trailing ring/dot cursor, click ripples, hero constellation canvas that reacts to the pointer, card spotlight and terminal tilt. All disabled for coarse pointers / `prefers-reduced-motion`. |
-| **Currency** | Display in USD, INR, EUR or AED. All pricing logic runs in USD and is converted at render time. |
+| **Currency** | Defaults to **INR (₹)** and switches between INR, USD, EUR or AED. All pricing logic runs in USD and is converted at render time. |
 
 ## Business logic (`src/lib/trade.js`)
 
@@ -68,8 +68,8 @@ src/
   lib/trade.js           pricing, freight, duty/VAT landed cost, orders, formatting
   lib/trade.test.js      unit tests for the business logic
   hooks/useCountUp.js    stat count-up hook
-  components/desk/       TopBar, Ticker, Hero, MarketBoard, TradeDesk,
+  components/desk/       TopBar, Ticker, Hero, MarketBoard, MaterialArt, TradeDesk,
                          ShipmentPlanner, OrdersPanel, PipBoard, MouseFX,
                          ParticleField, Sparkline, Icons, Footer
-  styles/                design tokens + per-section stylesheets
+  styles/                design tokens + per-section stylesheets (incl. art.css)
 ```
