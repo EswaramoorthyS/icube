@@ -1,0 +1,357 @@
+/* ==========================================================================
+   Responsive adjustments
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .material-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .category-rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .topbar-cta {
+    display: none;
+  }
+}
+
+@media (max-width: 1040px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .hero-copy {
+    max-width: 720px;
+  }
+  .hero-visual {
+    max-width: 560px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .trade-grid,
+  .ship-grid {
+    grid-template-columns: 1fr;
+  }
+  .trade-spotlight {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+  .ts-flow {
+    grid-column: 1 / -1;
+  }
+  .ts-flow-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .product-row {
+    grid-template-columns: 96px minmax(0, 1fr) 78px 104px 82px 62px;
+  }
+  .product-row .pr-spec:nth-child(4) {
+    display: none;
+  }
+  .quote-card,
+  .landed-card {
+    position: static;
+  }
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .section-lead {
+    max-width: 620px;
+  }
+  .orders-row {
+    grid-template-columns: minmax(104px, 1fr) 0.55fr minmax(150px, 1.6fr) minmax(88px, 0.9fr) minmax(130px, 1.3fr) minmax(104px, 1fr) minmax(92px, 0.9fr);
+    gap: 10px;
+    padding: 13px 16px;
+  }
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .footer-brand-col {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav {
+    display: none;
+  }
+  .topbar-actions {
+    margin-left: auto;
+  }
+  .material-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .category-rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .product-row {
+    grid-template-columns: 88px minmax(0, 1fr) 96px 78px;
+  }
+  .product-row .pr-spec,
+  .product-row .pr-cta {
+    display: none;
+  }
+  .order-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Orders table -> stacked cards */
+  .orders-head {
+    display: none;
+  }
+  .orders-body {
+    gap: 12px;
+    padding: 14px;
+  }
+  .order-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: rgba(4, 8, 16, 0.4);
+  }
+  .order-cell {
+    align-items: flex-start;
+  }
+  .order-cell::before {
+    content: attr(data-label);
+    color: var(--dim);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .order-material {
+    flex-direction: row;
+    align-items: center;
+  }
+  .order-material::before {
+    display: none;
+  }
+  .order-id,
+  .order-route,
+  .order-status-cell {
+    grid-column: span 1;
+  }
+  .order-material {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .container {
+    padding: 0 18px;
+  }
+  .section {
+    padding: 68px 0 16px;
+  }
+  .hero {
+    padding: 52px 0 60px;
+  }
+  .hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 14px;
+  }
+  .material-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .category-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .category-card {
+    min-height: 126px;
+  }
+  .product-row {
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .product-row .change {
+    display: none;
+  }
+  .trade-spotlight {
+    grid-template-columns: 1fr;
+  }
+  .ts-art {
+    min-height: 190px;
+  }
+  .ts-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ts-flow-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .terminal-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .terminal-spark {
+    width: 120px;
+    height: 44px;
+  }
+  .float-badge-import {
+    left: -4px;
+  }
+  .float-badge-quality {
+    right: -4px;
+  }
+  .grade-grid {
+    grid-template-columns: 1fr;
+  }
+  .grade-note {
+    min-height: 0;
+  }
+  .route-builder {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+  .swap-btn {
+    margin: 0 auto;
+    transform: rotate(90deg);
+  }
+  .swap-btn:hover {
+    transform: rotate(270deg);
+  }
+  .cargo-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .resp-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-fineprint {
+    text-align: left;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar-inner {
+    gap: 10px;
+    height: 64px;
+  }
+  .brand-sub {
+    display: none;
+  }
+  .brand-name {
+    font-size: 1.15rem;
+  }
+  .mini-field-label {
+    display: none;
+  }
+  .mini-field {
+    padding-left: 4px;
+  }
+  .pip-toggle-text {
+    display: none;
+  }
+  .pip-toggle {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+  .side-toggle {
+    grid-template-columns: 1fr;
+  }
+  .trade-form,
+  .quote-card,
+  .planner-card,
+  .landed-card {
+    padding: 18px;
+  }
+  .side-btn {
+    padding: 11px 13px;
+  }
+  .terminal-price-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .hero-ctas .btn {
+    flex: 1 1 100%;
+  }
+  .section-head h2 {
+    font-size: 1.75rem;
+  }
+  .q-row {
+    gap: 10px;
+  }
+  .q-total,
+  .landed-total {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .mode-grid {
+    grid-template-columns: 1fr;
+  }
+  .incoterm-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .orders-row {
+    padding: 16px;
+  }
+  .order-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .stat-card {
+    padding: 14px;
+  }
+  .stat-card strong {
+    font-size: 1.3rem;
+  }
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 44px 0 32px;
+  }
+  .pip-float {
+    right: 14px;
+    bottom: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  .material-grid {
+    grid-template-columns: 1fr;
+  }
+  .category-rail {
+    grid-template-columns: 1fr;
+  }
+  .category-card {
+    min-height: 118px;
+  }
+  .product-row {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+  .product-row .pr-price {
+    grid-column: 2;
+    align-items: flex-start;
+  }
+  .route-visual {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .route-line {
+    padding: 0;
+  }
+  .route-dash {
+    display: none;
+  }
+  .route-mover {
+    position: static;
+    transform: none;
+  }
+}
+
+@media (max-width: 340px) {
+  .order-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Floating preview panel on pointer-fine devices can be dragged-free & compact */
+@media (max-height: 760px) {
+  .pip-float .pip-movers .pip-mover:nth-child(n + 4) {
+    display: none;
+  }
+}

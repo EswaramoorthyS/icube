@@ -1,6 +1,7 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "ICube Desk",
+  "name": "ICube Materials Trade Desk",
+  "description": "Buy and sell quality-graded materials with quantity-tiered pricing, city-to-city freight and cross-border import costs.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -20,6 +21,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#05080f",
+  "background_color": "#05080f"
 }
