@@ -58,6 +58,12 @@ npm run build      # production bundle in build/
 
 On Windows PowerShell, use `npm.cmd` if script execution is restricted.
 
+## Deployment
+
+- `master` is the production branch for the Vercel project `icube-h224` (aliases `icube-h224.vercel.app`, `www.icubetraders.com` and its other production domains).
+- GitHub branch protection on `master` blocks direct pushes, force pushes and deletions, including for admins. Every change lands through a pull request (0 required approvals, so the repo owner can merge their own PRs).
+- Every push or merge to `master` triggers a Vercel **Production** deployment from that commit.
+
 ## Project structure
 
 ```
