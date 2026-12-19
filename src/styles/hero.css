@@ -1,0 +1,389 @@
+/* ==========================================================================
+   Hero: constellation canvas, headline, stats, tilting live-quote terminal
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  padding: 76px 0 84px;
+  overflow: hidden;
+}
+
+.particle-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.hero-aurora {
+  position: absolute;
+  inset: -20% -10% auto;
+  height: 760px;
+  background:
+    radial-gradient(520px 320px at var(--mx, 72%) var(--my, 30%), rgba(246, 179, 90, 0.16), transparent 68%),
+    radial-gradient(620px 360px at 18% 22%, rgba(52, 211, 153, 0.11), transparent 70%);
+  pointer-events: none;
+  transition: background 0.12s linear;
+}
+
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  align-items: center;
+  gap: 56px;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-copy h1 {
+  margin: 22px 0 22px;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.15rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.hero-lead {
+  max-width: 540px;
+  color: var(--muted);
+  font-size: 1.04rem;
+  line-height: 1.7;
+}
+.hero-lead b {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 46px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hero-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.62rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.hero-stat-label {
+  color: var(--dim);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+/* ---- Hero terminal card ------------------------------------------------ */
+
+.hero-visual {
+  position: relative;
+  perspective: 1200px;
+  padding: 26px 0 32px;
+}
+
+.hero-terminal {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  position: relative;
+  z-index: 2;
+  padding: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 24px;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.07), transparent 34%),
+    linear-gradient(180deg, #0d1729 0%, #090f1d 100%);
+  box-shadow:
+    0 40px 90px -34px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(246, 179, 90, 0.07),
+    0 0 70px -30px rgba(246, 179, 90, 0.4);
+  transform: rotateX(0deg) rotateY(0deg);
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 0.8, 0.3, 1);
+  will-change: transform;
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 4px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.terminal-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+.terminal-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #33415c;
+}
+.terminal-dots i:nth-child(1) {
+  background: #fb7185;
+}
+.terminal-dots i:nth-child(2) {
+  background: #f6b35a;
+}
+.terminal-dots i:nth-child(3) {
+  background: #34d399;
+}
+.terminal-title {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.terminal-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  color: #9df3d8;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.terminal-head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 18px 4px 10px;
+}
+.terminal-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+.terminal-name strong {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.terminal-name span {
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.terminal-head .change {
+  margin-left: auto;
+}
+
+.terminal-price-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 4px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.terminal-price {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3vw, 2.45rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.terminal-unit {
+  margin-left: 6px;
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+.terminal-spark {
+  flex: none;
+}
+
+.terminal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 14px 0;
+}
+.terminal-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.025);
+  min-width: 0;
+}
+.terminal-cell > span {
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.terminal-cell strong {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.terminal-cell small {
+  color: var(--muted);
+  font-size: 0.7rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.terminal-cell-total {
+  border-color: rgba(246, 179, 90, 0.34);
+  background:
+    radial-gradient(120% 120% at 100% 0%, rgba(246, 179, 90, 0.16), transparent 60%),
+    rgba(246, 179, 90, 0.05);
+}
+.terminal-cell-total > span {
+  color: var(--gold);
+}
+.terminal-cell-total strong {
+  color: var(--gold-light);
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.terminal-eta {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 2px 4px 4px;
+}
+.terminal-eta-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: rgba(98, 200, 255, 0.1);
+  color: var(--cyan);
+  flex: none;
+}
+.terminal-eta-track {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+}
+.terminal-eta-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--cyan), var(--emerald), var(--gold));
+  transition: width 0.5s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.terminal-eta-label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+/* Floating verification badges */
+.float-badge {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px 10px 10px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 16px;
+  background: rgba(10, 17, 33, 0.9);
+  box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  animation: float-bob 6s ease-in-out infinite;
+  pointer-events: none;
+}
+.float-badge > span:last-child {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.float-badge b {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.float-badge small {
+  color: var(--muted);
+  font-size: 0.64rem;
+  white-space: nowrap;
+}
+.float-badge-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  flex: none;
+}
+.float-badge-quality {
+  top: 0;
+  right: 2px;
+}
+.float-badge-quality .float-badge-icon {
+  background: rgba(52, 211, 153, 0.14);
+  color: var(--emerald);
+}
+.float-badge-import {
+  bottom: 0;
+  left: -10px;
+  animation-delay: -3s;
+}
+.float-badge-import .float-badge-icon {
+  background: rgba(246, 179, 90, 0.14);
+  color: var(--gold);
+}
+
+@keyframes float-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
